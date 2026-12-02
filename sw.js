@@ -1,23 +1,21 @@
 /* ГЕОС service worker: всё сохраняется при первом открытии, дальше работает офлайн */
-var CACHE = 'geos-v3-2111165f';
+var CACHE = 'geos-v4-6f1f033a';
 var FILES = [
-  "./index.html",
+  "./",
   "./app.js",
   "./apple-touch-icon.png",
-  "./fonts/manrope-cyrillic-400-normal.woff2",
-  "./fonts/manrope-cyrillic-600-normal.woff2",
-  "./fonts/manrope-cyrillic-800-normal.woff2",
-  "./fonts/manrope-latin-400-normal.woff2",
-  "./fonts/manrope-latin-600-normal.woff2",
-  "./fonts/manrope-latin-800-normal.woff2",
-  "./fonts/unbounded-cyrillic-500-normal.woff2",
-  "./fonts/unbounded-cyrillic-700-normal.woff2",
-  "./fonts/unbounded-latin-500-normal.woff2",
-  "./fonts/unbounded-latin-700-normal.woff2",
+  "./fonts/pt-mono-cyrillic-400-normal.woff2",
+  "./fonts/pt-mono-latin-400-normal.woff2",
+  "./fonts/pt-serif-cyrillic-400-italic.woff2",
+  "./fonts/pt-serif-cyrillic-400-normal.woff2",
+  "./fonts/pt-serif-cyrillic-700-normal.woff2",
+  "./fonts/pt-serif-latin-400-italic.woff2",
+  "./fonts/pt-serif-latin-400-normal.woff2",
+  "./fonts/pt-serif-latin-700-normal.woff2",
   "./goose.svg",
   "./icon-192.png",
   "./icon-512.png",
-  "./",
+  "./index.html",
   "./manifest.webmanifest",
   "./route/route-17a.json"
 ];
