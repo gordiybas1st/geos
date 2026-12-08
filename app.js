@@ -101,7 +101,12 @@
   function activeGroups() { return professionGroups(activeSteps().map(function (step) { return step.index; })); }
   function groupReward(group) { return seg(group[group.length - 1]); }
   function groupComplete(group) {
-    return group.every(segDone);
+    return group.every(function (index) {
+      return segDone(index) && seg(index).qs.every(function (_, qi) {
+        var answer = S.ans[k(index, qi)];
+        return answer && answer.ok !== false;
+      });
+    });
   }
   function unlockedGroups() { return activeGroups().filter(groupComplete); }
   function rememberCareers() {
@@ -280,7 +285,7 @@
     h += '<details class="card"><summary>Участки и профессии</summary><ol class="route-stops">';
     R.segments.forEach(function (s) { h += '<li><strong>' + esc(s.job[0]) + '</strong><br>' + esc(s.from) + ' → ' + esc(s.to) + '</li>'; });
     h += '</ol></details><p class="route-notice">' + esc(R.status) + '</p>';
-    h += '<p class="eyebrow" style="margin-top:20px">Коллекция профессий · ' + unlockedGroups().length + ' из ' + activeGroups().length + '</p><p class="route-notice">Пройди все задания блока, чтобы открыть профессию.</p>' + collection();
+    h += '<p class="eyebrow" style="margin-top:20px">Коллекция профессий · ' + unlockedGroups().length + ' из ' + activeGroups().length + '</p><p class="route-notice">Ответь верно на все вопросы блока, чтобы открыть профессию.</p>' + collection();
     h += '<button class="bar dash" data-go="#/diary"><span style="font-size:13px;color:var(--mu)">Дневник · ' + Object.keys(S.ans).length + ' записей</span><span style="font-size:13px;font-weight:700">Открыть →</span></button>';
     if (S.fin) h += '<button class="catalog-link" data-go="#/final">Итоги поездки →</button>';
     if (!R.intro) h += goose(S.done.length ? 'С возвращением! ' + (S.fin ? 'Можно пройти маршрут ещё раз.' : 'Продолжим с того места, где остановились?') : pick(GOOSE.hello));
@@ -387,7 +392,7 @@
       if (!more) {
         var group = activeGroups().find(function (entry) { return entry.includes(si); });
         if (group && groupComplete(group)) h += '<p class="route-notice">Профессия открыта: ' + esc(groupReward(group).job[0]) + '</p>';
-        else if (group) h += '<p class="route-notice">Пройди все задания блока, чтобы открыть профессию.</p>';
+        else if (group) h += '<p class="route-notice">Ответь верно на все вопросы блока, чтобы открыть профессию.</p>';
       }
       if (more) h += '<button class="link question-next" data-act="nextq">Следующий вопрос</button>';
     }
