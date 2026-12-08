@@ -48,6 +48,11 @@
     try {
       R = await getJSON('route/' + id + '.json');
       S = progress(id);
+      // Старые версии могли оставить cur без фактического начала поездки.
+      if (S.cur !== null && !S.fin && !S.startedAt) {
+        if (Object.keys(S.ans || {}).length || (S.done || []).length) S.startedAt = Date.now();
+        else { S.start = null; S.cur = null; }
+      }
       if (S.professionRules !== 2) {
         S.careers = [];
         S.professionRules = 2;
@@ -228,7 +233,7 @@
     return h + '</div>';
   }
   function checkDue() { return S.fin && Date.now() - S.fin >= 7 * DAY && !S.checks.some(function (c) { return c.at > S.fin; }); }
-  function inTrip() { return S.cur !== null && !S.fin; }
+  function inTrip() { return Boolean(S.startedAt) && S.cur !== null && !S.fin; }
 
   // ---------- экраны ----------
   function home() {
@@ -594,6 +599,7 @@
         if (chosen === null) return;
         if (S.fin) S = { ...S, ans: {}, done: [], fin: null };
         S.direction = chosenDirection;
+        S.startedAt = Date.now();
         S.start = chosen; S.cur = chosen; save(); go('#/card/' + chosen); top(); break;
       case 'trip': go('#/trip'); top(); break;
       case 'home': go('#/'); top(); break;
@@ -616,8 +622,8 @@
       case 'finish':
         if (S.done.length) { S.fin = Date.now(); rememberCareers(); go('#/final'); confetti(); } else { S.cur = null; save(); go('#/'); }
         top(); break;
-      case 'reset': if (confirmSoft(t, 'Точно заново? Нажми ещё раз')) { S = { ...S, start: null, cur: null, ans: {}, done: [], fin: null }; save(); render(); } break;
-      case 'wipe': if (confirmSoft(t, 'Нажми ещё раз, чтобы стереть всё')) { S = { start: null, cur: null, ans: {}, done: [], fin: null, checks: [], egg: 0 }; save(); toast('Прогресс стёрт'); go('#/'); } break;
+      case 'reset': if (confirmSoft(t, 'Точно заново? Нажми ещё раз')) { S = { ...S, start: null, cur: null, startedAt: null, ans: {}, done: [], fin: null }; save(); render(); } break;
+      case 'wipe': if (confirmSoft(t, 'Нажми ещё раз, чтобы стереть всё')) { S = { start: null, cur: null, startedAt: null, ans: {}, done: [], fin: null, checks: [], egg: 0 }; save(); toast('Прогресс стёрт'); go('#/'); } break;
       case 'check': ck = null; go('#/check'); top(); break;
       case 'cknext': ck.i++; render(); top(); break;
       case 'ckdone': S.checks.push({ at: Date.now(), ok: ck.res.filter(Boolean).length, n: ck.items.length, demo: ck.demo }); save(); ck = null; go('#/diary'); top(); break;

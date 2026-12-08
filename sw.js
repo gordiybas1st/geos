@@ -1,5 +1,5 @@
 /* ГЕОС service worker: всё сохраняется при первом открытии, дальше работает офлайн */
-var CACHE = 'geos-field-guide-v34';
+var CACHE = 'geos-field-guide-v35';
 var FILES = [
   "./index.html",
   "./app.js",
