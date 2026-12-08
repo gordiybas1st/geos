@@ -394,9 +394,10 @@
         if (group && groupComplete(group)) h += '<p class="route-notice">Профессия открыта: ' + esc(groupReward(group).job[0]) + '</p>';
         else if (group) h += '<p class="route-notice">Ответь верно на все вопросы блока, чтобы открыть профессию.</p>';
       }
-      if (more) h += '<button class="link question-next" data-act="nextq">Следующий вопрос</button>';
     }
-    h += btn(followingStep(si) ? 'Следующая остановка' : 'Завершить поездку', 'continue-card');
+    if (!a) h += btn('Выбери ответ', more ? 'nextq' : 'continue-card', '', true);
+    else if (more) h += btn('Следующий вопрос', 'nextq');
+    else h += btn(followingStep(si) ? 'Следующая остановка' : 'Завершить поездку', 'continue-card');
     return h + '</section>';
   }
 
@@ -597,9 +598,15 @@
       case 'trip': go('#/trip'); top(); break;
       case 'home': go('#/'); top(); break;
       case 'diary': go('#/diary'); top(); break;
-      case 'nextq': cv.qi++; render(); top(); break;
+      case 'nextq':
+        if (!S.ans[k(cv.seg, cv.qi)]) break;
+        cv.qi = Math.min(cv.qi + 1, seg(cv.seg).qs.length - 1); render(); top(); break;
       case 'continue-card':
-        if (!segDone(cv.seg) && seg(cv.seg).qs.every(function (_, index) { return S.ans[k(cv.seg, index)]; })) {
+        var firstUnanswered = seg(cv.seg).qs.findIndex(function (_, index) { return !S.ans[k(cv.seg, index)]; });
+        if (firstUnanswered >= 0) {
+          cv.qi = firstUnanswered; render(); top(); toast('Сначала ответь на этот вопрос.'); break;
+        }
+        if (!segDone(cv.seg)) {
           S.done.push(cv.seg);
           rememberCareers();
         }
