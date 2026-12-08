@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" shape-rendering="crispEdges">
+  <style>
+    .eye { animation: blink 5s steps(1) infinite; transform-origin: 37px 13px; }
+    .wing { animation: ruffle 3.8s steps(2) infinite; transform-origin: 24px 35px; }
+    .jaw { transform-origin: 42px 21px; }
+    #talk:target .jaw { animation: quack .29s steps(2, end) 4; }
+    @keyframes blink { 0%, 90%, 96% { transform: scaleY(1); } 91%, 95% { transform: scaleY(.3); } }
+    @keyframes ruffle { 0%, 76%, 100% { transform: translateY(0); } 84%, 92% { transform: translateY(-2px); } }
+    @keyframes quack { 0%, 100% { transform: rotate(0); } 55% { transform: rotate(26deg); } }
+    @media (prefers-reduced-motion: reduce) { .eye, .wing, #talk:target .jaw { animation: none; } }
+  </style>
+  <path fill="#aaa889" opacity=".52" d="M11 49h32v2H11zM16 51h23v1H16z"/>
+  <path fill="#263328" d="M29 5h11v2h4v3h3v7h-4v12h-2v4h2v4h2v7h-5v3h-5v4H23v-4h-5v4H9v-6h5v-2H8v-3H5v-5H2v-7h4v2h7v-2h10v-4h3V13h2V8h1z"/>
+  <path fill="#fff9e6" d="M31 8h9v2h4v6h-4v8h-2v9h3v5h2v5h-5v3H18v-3h-7v-3H8v-4H5v-5h2v2h9v-3h9v-6h3V14h2v-4h1z"/>
+  <path fill="#dddcc3" d="M7 36h5v2h4v2h7v2h14v-2h5v3h-4v3H18v-3h-7v-3H8v-4zM30 25h3v-8h2v12h-2v3h-6v-2h3z"/>
+  <g id="talk">
+    <g class="jaw">
+      <path fill="#263328" d="M41 20h13v3h-2v2H42v-2h-1z"/>
+      <path fill="#b86a30" d="M43 21h9v2h-9z"/>
+    </g>
+    <path fill="#263328" d="M41 16h7v2h5v1h2v3H40v-4h1z"/>
+    <path fill="#ed9847" d="M42 17h5v2h5v2H41v-2h1z"/>
+  </g>
+  <path fill="#df8738" d="M14 46h3v3h-6v-2h3zM27 46h5v2h6v2H26v-2h1z"/>
+  <path fill="#b86a30" d="M27 49h11v1H26z"/>
+  <path class="eye" fill="#263328" d="M36 12h3v4h-3z"/>
+  <path fill="#c4533d" d="M28 23h12v3h-7v3h-5v4h-6v-4h3v-3h3z"/>
+  <path fill="#e68c67" d="M29 23h11v1H29z"/>
+  <g class="wing">
+    <path fill="#263328" d="M14 33h12v-2h5v3h-3v3h-4v3h-7v-2h-4v-3h1z"/>
+    <path fill="#f3edcf" d="M15 34h11v-1h3v2h-3v2h-4v2h-4v-2h-3z"/>
+  </g>
+  <path fill="#263328" d="M24 28h3v3h3v3h2v-1h11v2h2v10H30V36h-3v-3h-3z"/>
+  <path fill="#778855" d="M32 35h11v8H32z"/>
+  <path fill="#a5ad70" d="M32 35h11v3H32z"/>
+  <path fill="#efcb75" d="M37 37h2v3h-2z"/>
+
+  <path fill="#263328" d="M23 10h3V7h2V4h4V2h10v2h4v3h3v3h4v4H23z"/>
+  <path fill="#e1a650" d="M28 10V7h2V5h4V4h6v1h4v2h2v3z"/>
+  <path fill="#f3c26c" d="M34 5h4v4h-4zM25 11h26v1H25z"/>
+</svg>

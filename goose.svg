@@ -1,12 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="1024" height="1024">
-  <g transform="translate(0 8)" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M24 66 L7 55 L27 79 Z" fill="#F7F3EA" stroke="#1E1C18" stroke-width="2.5"/>
-    <path d="M22 72 C22 54 42 48 62 50 C86 52 100 60 100 74 C100 90 82 98 60 98 C36 98 22 90 22 72 Z" fill="#F7F3EA" stroke="#1E1C18" stroke-width="2.5"/>
-    <path d="M42 70 C54 60 78 62 88 74 C76 86 54 86 42 70 Z" fill="#DCD3C0" stroke="#1E1C18" stroke-width="2.5"/>
-    <path d="M86 58 C98 52 100 38 92 28" fill="none" stroke="#1E1C18" stroke-width="15"/>
-    <path d="M86 58 C98 52 100 38 92 28" fill="none" stroke="#F7F3EA" stroke-width="10.5"/>
-    <circle cx="92" cy="24" r="10" fill="#F7F3EA" stroke="#1E1C18" stroke-width="2.5"/>
-    <path d="M100 20.5 L115 26 L100 31 Z" fill="#C0391B" stroke="#1E1C18" stroke-width="2"/>
-    <circle cx="95" cy="22" r="2" fill="#1E1C18"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" shape-rendering="crispEdges">
+  <style>
+    .eye { animation: blink 5s steps(1) infinite; transform-origin: 37px 13px; }
+    .wing { animation: ruffle 3.8s steps(2) infinite; transform-origin: 24px 35px; }
+    .jaw { transform-origin: 42px 21px; }
+    #talk:target .jaw { animation: quack .29s steps(2, end) 4; }
+    @keyframes blink { 0%, 90%, 96% { transform: scaleY(1); } 91%, 95% { transform: scaleY(.3); } }
+    @keyframes ruffle { 0%, 76%, 100% { transform: translateY(0); } 84%, 92% { transform: translateY(-2px); } }
+    @keyframes quack { 0%, 100% { transform: rotate(0); } 55% { transform: rotate(26deg); } }
+    @media (prefers-reduced-motion: reduce) { .eye, .wing, #talk:target .jaw { animation: none; } }
+  </style>
+  <path fill="#aaa889" opacity=".52" d="M11 49h32v2H11zM16 51h23v1H16z"/>
+  <path fill="#263328" d="M29 5h11v2h4v3h3v7h-4v12h-2v4h2v4h2v7h-5v3h-5v4H23v-4h-5v4H9v-6h5v-2H8v-3H5v-5H2v-7h4v2h7v-2h10v-4h3V13h2V8h1z"/>
+  <path fill="#fff9e6" d="M31 8h9v2h4v6h-4v8h-2v9h3v5h2v5h-5v3H18v-3h-7v-3H8v-4H5v-5h2v2h9v-3h9v-6h3V14h2v-4h1z"/>
+  <path fill="#dddcc3" d="M7 36h5v2h4v2h7v2h14v-2h5v3h-4v3H18v-3h-7v-3H8v-4zM30 25h3v-8h2v12h-2v3h-6v-2h3z"/>
+  <g id="talk">
+    <g class="jaw">
+      <path fill="#263328" d="M41 20h13v3h-2v2H42v-2h-1z"/>
+      <path fill="#b86a30" d="M43 21h9v2h-9z"/>
+    </g>
+    <path fill="#263328" d="M41 16h7v2h5v1h2v3H40v-4h1z"/>
+    <path fill="#ed9847" d="M42 17h5v2h5v2H41v-2h1z"/>
   </g>
+  <path fill="#df8738" d="M14 46h3v3h-6v-2h3zM27 46h5v2h6v2H26v-2h1z"/>
+  <path fill="#b86a30" d="M27 49h11v1H26z"/>
+  <path class="eye" fill="#263328" d="M36 12h3v4h-3z"/>
+  <path fill="#c4533d" d="M28 23h12v3h-7v3h-5v4h-6v-4h3v-3h3z"/>
+  <path fill="#e68c67" d="M29 23h11v1H29z"/>
+  <g class="wing">
+    <path fill="#263328" d="M14 33h12v-2h5v3h-3v3h-4v3h-7v-2h-4v-3h1z"/>
+    <path fill="#f3edcf" d="M15 34h11v-1h3v2h-3v2h-4v2h-4v-2h-3z"/>
+  </g>
+  <path fill="#263328" d="M24 28h3v3h3v3h2v-1h11v2h2v10H30V36h-3v-3h-3z"/>
+  <path fill="#778855" d="M32 35h11v8H32z"/>
+  <path fill="#a5ad70" d="M32 35h11v3H32z"/>
+  <path fill="#efcb75" d="M37 37h2v3h-2z"/>
+
+  <path fill="#263328" d="M15 10h10V7h2V4h3V2h10v2h4v3h3v3h10v3h-5v2H20v-2h-5z"/>
+  <path fill="#ad7550" d="M28 7V5h3V4h8v2h4v3H27V7z"/>
+  <path fill="#64432e" d="M26 8h19v3H26z"/>
+  <path fill="#ce9a64" d="M17 11h38v1h-5v1H21v-1h-4z"/>
 </svg>
